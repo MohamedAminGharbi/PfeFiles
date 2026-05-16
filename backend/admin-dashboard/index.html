@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tableau de bord administrateur ISET Siliana — gestion complète du portail.">
+  <title>ISET Admin — Tableau de Bord</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════ LOGIN SCREEN ═══════════════════════════ -->
+  <!-- Écran de connexion affiché par défaut si l'administrateur n'a pas de token valide -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="login-card" id="login-card">
+      <button class="theme-toggle login-theme-toggle" id="login-theme-toggle" title="Changer le thème">
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div class="login-icon-wrap">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <h1 class="login-title">ISET Admin</h1>
+      <p class="login-subtitle">Connectez-vous pour accéder au tableau de bord</p>
+      <form id="login-form" autocomplete="off">
+        <div class="input-group">
+          <label for="login-email">Email administrateur</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="login-email" placeholder="admin@iset.tn" required>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="login-password">Mot de passe</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+          </div>
+        </div>
+        <div id="login-error" class="login-error" style="display:none;"></div>
+        <button type="submit" class="btn btn-primary btn-login" id="login-btn">
+          <span class="btn-text">Se connecter</span>
+          <span class="btn-loader" style="display:none;"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ MAIN DASHBOARD ═══════════════════════════ -->
+  <!-- Interface principale de l'administration (cachée tant que non connecté) -->
+  <div id="dashboard" class="dashboard" style="display:none;">
+
+    <!-- Sidebar : Menu de navigation latéral -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <span class="brand-text">ISET Admin</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="overview" id="nav-overview">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Vue d'ensemble</span>
+        </a>
+        <a href="#" class="nav-item" data-page="users" id="nav-users">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Utilisateurs</span>
+        </a>
+        <a href="#" class="nav-item" data-page="announcements" id="nav-announcements">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Annonces</span>
+        </a>
+        <a href="#" class="nav-item" data-page="documents" id="nav-documents">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Documents</span>
+        </a>
+        <a href="#" class="nav-item" data-page="jobs" id="nav-jobs">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Stages &amp; Emplois</span>
+        </a>
+        <a href="#" class="nav-item" data-page="exams" id="nav-exams">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Calendrier Examens</span>
+        </a>
+        <a href="#" class="nav-item" data-page="deliberation" id="nav-deliberation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Délibération</span>
+        </a>
+        <a href="#" class="nav-item" data-page="schedule-ocr" id="nav-schedule-ocr">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/><path d="m14 14 2 2 4-4"/></svg>
+          <span>Emploi du temps IA</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-info" id="admin-info">
+          <div class="admin-avatar">A</div>
+          <div class="admin-details">
+            <span class="admin-name" id="admin-name">Admin</span>
+            <span class="admin-role">Administrateur</span>
+          </div>
+        </div>
+        <button class="btn-logout" id="logout-btn" title="Déconnexion">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content : Zone dynamique qui change selon la page sélectionnée -->
+    <main class="main-content" id="main-content">
+
+      <!-- Top Bar : Barre supérieure avec le titre de la page et le mode sombre -->
+      <header class="topbar">
+        <button class="sidebar-toggle" id="sidebar-toggle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <h2 class="topbar-title" id="topbar-title">Vue d'ensemble</h2>
+        <div class="topbar-actions">
+          <span class="topbar-date" id="topbar-date"></span>
+          <button class="theme-toggle" id="dashboard-theme-toggle" title="Changer le thème">
+            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ══ Page: Overview ══ -->
+      <!-- Vue d'ensemble : Statistiques globales et derniers utilisateurs inscrits -->
+      <section class="page page-overview active" id="page-overview">
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card stat-total"><div class="stat-icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="stat-info"><span class="stat-number" id="stat-total">—</span><span class="stat-label">Utilisateurs</span></div></div>
+          <div class="stat-card stat-students"><div class="stat-icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div class="stat-info"><span class="stat-number" id="stat-students">—</span><span class="stat-label">Étudiants</span></div></div>
+          <div class="stat-card stat-teachers"><div class="stat-icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="stat-info"><span class="stat-number" id="stat-teachers">—</span><span class="stat-label">Enseignants</span></div></div>
+          <div class="stat-card stat-admins"><div class="stat-icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="stat-info"><span class="stat-number" id="stat-admins">—</span><span class="stat-label">Admins</span></div></div>
+          <div class="stat-card" style="--accent:#EF4444"><div class="stat-icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="stat-info"><span class="stat-number" id="stat-announcements">—</span><span class="stat-label">Annonces</span></div></div>
+          <div class="stat-card" style="--accent:#8B5CF6"><div class="stat-icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="stat-info"><span class="stat-number" id="stat-documents">—</span><span class="stat-label">Documents</span></div></div>
+          <div class="stat-card" style="--accent:#10B981"><div class="stat-icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><div class="stat-info"><span class="stat-number" id="stat-jobs">—</span><span class="stat-label">Offres d'emploi</span></div></div>
+          <div class="stat-card" style="--accent:#6366F1"><div class="stat-icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="stat-info"><span class="stat-number" id="stat-exams">—</span><span class="stat-label">Examens</span></div></div>
+        </div>
+        <div class="recent-section">
+          <div class="section-header"><h3>Utilisateurs Récents</h3></div>
+          <div class="table-wrap">
+            <table class="data-table"><thead><tr><th>Nom</th><th>CIN / Email</th><th>Rôle</th><th>Inscrit le</th></tr></thead>
+            <tbody id="recent-users-body"><tr><td colspan="4" class="table-empty">Chargement…</td></tr></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ Page: Users ══ -->
+      <section class="page page-users" id="page-users" style="display:none;">
+        <div class="users-toolbar">
+          <div class="search-wrap"><svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="search-input" placeholder="Rechercher par nom, CIN, email…" autocomplete="off"></div>
+          <div class="toolbar-actions">
+            <select id="filter-role" class="filter-select"><option value="">Tous les rôles</option><option value="student">Étudiants</option><option value="teacher">Enseignants</option><option value="admin">Admins</option></select>
+            <button class="btn btn-primary" id="add-user-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Ajouter</span></button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="users-table"><thead><tr><th>Nom complet</th><th>CIN / Email</th><th>Rôle</th><th>Département</th><th>Classe</th><th>Inscrit le</th><th class="th-actions">Actions</th></tr></thead>
+          <tbody id="users-body"><tr><td colspan="7" class="table-empty">Chargement…</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <!-- ══ Page: Announcements ══ -->
+      <section class="page" id="page-announcements" style="display:none;">
+        <div class="users-toolbar">
+          <div class="search-wrap"><svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="ann-search" placeholder="Rechercher une annonce…" autocomplete="off"></div>
+          <div class="toolbar-actions"><button class="btn btn-primary" id="add-ann-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Nouvelle annonce</span></button></div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table"><thead><tr><th>Titre</th><th>Auteur</th><th>Priorité</th><th>Catégorie</th><th>Statut</th><th>Date</th><th class="th-actions">Actions</th></tr></thead>
+          <tbody id="ann-body"><tr><td colspan="7" class="table-empty">Chargement…</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <!-- ══ Page: Documents ══ -->
+      <section class="page" id="page-documents" style="display:none;">
+        <div class="users-toolbar">
+          <div class="search-wrap"><svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="doc-search" placeholder="Rechercher un document…" autocomplete="off"></div>
+          <div class="toolbar-actions"><button class="btn btn-primary" id="add-doc-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Ajouter document</span></button></div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table"><thead><tr><th>Titre</th><th>Matière</th><th>Catégorie</th><th>Type</th><th>Taille</th><th>Date</th><th class="th-actions">Actions</th></tr></thead>
+          <tbody id="doc-body"><tr><td colspan="7" class="table-empty">Chargement…</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <!-- ══ Page: Jobs ══ -->
+      <section class="page" id="page-jobs" style="display:none;">
+        <div class="users-toolbar">
+          <div class="search-wrap"><svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="job-search" placeholder="Rechercher une offre…" autocomplete="off"></div>
+          <div class="toolbar-actions"><button class="btn btn-primary" id="add-job-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Nouvelle offre</span></button></div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table"><thead><tr><th>Titre</th><th>Entreprise</th><th>Lieu</th><th>Type</th><th>Durée</th><th>Date</th><th class="th-actions">Actions</th></tr></thead>
+          <tbody id="job-body"><tr><td colspan="7" class="table-empty">Chargement…</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <!-- ══ Page: Exams ══ -->
+      <section class="page" id="page-exams" style="display:none;">
+        <div class="users-toolbar">
+          <div class="search-wrap"><svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="exam-search" placeholder="Rechercher un examen…" autocomplete="off"></div>
+          <div class="toolbar-actions"><button class="btn btn-primary" id="add-exam-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Ajouter examen</span></button></div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table"><thead><tr><th>Matière</th><th>Code</th><th>Date</th><th>Heure</th><th>Salle</th><th>Durée</th><th>Statut</th><th class="th-actions">Actions</th></tr></thead>
+          <tbody id="exam-body"><tr><td colspan="8" class="table-empty">Chargement…</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <!-- ══ Page: Deliberation ══ -->
+      <section class="page" id="page-deliberation" style="display:none;">
+        <div class="users-toolbar">
+          <div class="search-wrap"><svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="delib-search" placeholder="Rechercher par étudiant ou matière…" autocomplete="off"></div>
+          <div class="toolbar-actions">
+            <select id="delib-filter-sem" class="filter-select"><option value="">Tous les semestres</option><option>S1</option><option>S2</option></select>
+            <button class="btn btn-primary" id="add-delib-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Ajouter résultat</span></button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table"><thead><tr><th>Étudiant</th><th>Matière</th><th>Code</th><th>Semestre</th><th>CC</th><th>TP</th><th>Exam</th><th>Moy.</th><th class="th-actions">Actions</th></tr></thead>
+          <tbody id="delib-body"><tr><td colspan="9" class="table-empty">Chargement…</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <!-- ══ Page: Schedule OCR ══ -->
+      <!-- Module IA (Gemini) : Extraction automatique de l'emploi du temps depuis une photo -->
+      <section class="page" id="page-schedule-ocr" style="display:none;">
+        <div class="ocr-hero">
+          <div class="ocr-hero-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.663 17h4.673M12 3v1m6.364 1.636-.707.707M21 12h-1M4 12H3m3.343-5.657-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="ocr-hero-title">Extraction IA de l'Emploi du Temps</h2>
+            <p class="ocr-hero-sub">Téléversez une photo d'un emploi du temps physique. L'IA Gemini analysera automatiquement la grille et enregistrera les créneaux en base de données.</p>
+          </div>
+        </div>
+
+        <div class="ocr-card">
+          <form id="ocr-form" enctype="multipart/form-data">
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="ocr-classe">Classe cible *</label>
+                <input type="text" id="ocr-classe" placeholder="ex: RSI 31, DSI 22" required autocomplete="off">
+              </div>
+              <div class="input-group" style="grid-column:1/-1">
+                <label for="ocr-image">Photo de l'emploi du temps *</label>
+                <div class="ocr-drop-zone" id="ocr-drop-zone">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16l4.586-4.586a2 2 0 0 1 2.828 0L16 16m-2-2 1.586-1.586a2 2 0 0 1 2.828 0L20 14m-6-6h.01M6 20h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg>
+                  <p id="ocr-drop-text">Glissez une image ici ou <span class="ocr-browse">parcourir</span></p>
+                  <input type="file" id="ocr-image" accept="image/*" style="display:none;" required>
+                  <img id="ocr-preview" style="display:none; max-height:260px; border-radius:12px; margin-top:12px; object-fit:contain;" alt="Aperçu">
+                </div>
+              </div>
+            </div>
+            <div id="ocr-error" class="login-error" style="display:none;"></div>
+            <div id="ocr-success" class="ocr-success-banner" style="display:none;"></div>
+            <div style="display:flex; justify-content:flex-end; margin-top:20px;">
+              <button type="submit" class="btn btn-primary" id="ocr-submit" style="min-width:200px;">
+                <span class="btn-text">✨ Analyser avec l'IA</span>
+                <span class="btn-loader" style="display:none;"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- OCR Result Preview -->
+        <div id="ocr-result-section" style="display:none;">
+          <div class="section-header" style="margin-top:32px; margin-bottom:16px;"><h3 id="ocr-result-title">Résultats reconnus</h3></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Jour</th><th>Heure début</th><th>Heure fin</th><th>Matière</th><th>Salle</th><th>Type</th></tr></thead>
+              <tbody id="ocr-result-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ══ Manage Published Schedules ══ -->
+        <div class="ocr-manage-panel">
+          <div class="section-header" style="display:flex; align-items:center; justify-content:space-between;">
+            <h3>📋 Emplois du temps publiés</h3>
+            <button class="btn btn-ghost" id="refresh-schedules-btn" style="font-size:0.82rem; padding:8px 14px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.69"/></svg>
+              Actualiser
+            </button>
+          </div>
+          <div id="manage-schedules-list">
+            <p class="table-empty" style="padding:24px;">Chargement…</p>
+          </div>
+        </div>
+
+        <!-- Slot detail sub-table (hidden until a class is expanded) -->
+        <div id="slot-detail-section" style="display:none; margin-top:8px;">
+          <div class="section-header" style="display:flex; align-items:center; justify-content:space-between;">
+            <h3 id="slot-detail-title">Créneaux</h3>
+            <button class="btn btn-ghost" id="close-slot-detail" style="font-size:0.82rem; padding:8px 14px;">✕ Fermer</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Jour</th><th>Début</th><th>Fin</th><th>Matière</th><th>Salle</th><th>Type</th><th class="th-actions">Supprimer</th></tr></thead>
+              <tbody id="slot-detail-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ══════════════════ USER MODAL ══════════════════ -->
+  <!-- Fenêtre modale (Popup) pour la création et la modification d'un utilisateur -->
+  <div class="modal-overlay" id="user-modal" style="display:none;">
+    <div class="modal-card" id="modal-card">
+      <div class="modal-header"><h3 id="modal-title">Ajouter un utilisateur</h3><button class="modal-close" id="modal-close">&times;</button></div>
+      <form id="user-form" autocomplete="off">
+        <input type="hidden" id="form-user-id">
+        <div class="form-grid">
+          <div class="input-group"><label for="form-cin">CIN / Email *</label><input type="text" id="form-cin" required></div>
+          <div class="input-group"><label for="form-fullname">Nom complet *</label><input type="text" id="form-fullname" required></div>
+          <div class="input-group"><label for="form-password">Mot de passe <span id="pwd-hint">(requis)</span></label><input type="text" id="form-password"></div>
+          <div class="input-group"><label for="form-role">Rôle *</label><select id="form-role" required><option value="student">Étudiant</option><option value="teacher">Enseignant</option><option value="admin">Administrateur</option></select></div>
+          <div class="input-group"><label for="form-email">Email</label><input type="email" id="form-email"></div>
+          <div class="input-group"><label for="form-telephone">Téléphone</label><input type="text" id="form-telephone"></div>
+          <div class="input-group"><label for="form-niveau">Niveau</label><input type="text" id="form-niveau" placeholder="ex: 3 / PFE"></div>
+          <div class="input-group"><label for="form-department">Département</label><input type="text" id="form-department" placeholder="ex: IT"></div>
+          <div class="input-group"><label for="form-specialite">Spécialité</label><input type="text" id="form-specialite"></div>
+          <div class="input-group"><label for="form-classe">Classe</label><input type="text" id="form-classe" placeholder="ex: RSI 31"></div>
+        </div>
+        <div id="form-error" class="login-error" style="display:none;"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-ghost" id="modal-cancel">Annuler</button><button type="submit" class="btn btn-primary" id="modal-submit"><span class="btn-text" id="modal-submit-text">Créer</span><span class="btn-loader" style="display:none;"></span></button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════ ANNOUNCEMENT MODAL ══════════════════ -->
+  <div class="modal-overlay" id="ann-modal" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header"><h3 id="ann-modal-title">Nouvelle annonce</h3><button class="modal-close" onclick="closeModal('ann-modal')">&times;</button></div>
+      <form id="ann-form" autocomplete="off">
+        <input type="hidden" id="ann-id">
+        <div class="form-grid">
+          <div class="input-group" style="grid-column:1/-1"><label>Titre *</label><input type="text" id="ann-title" required></div>
+          <div class="input-group" style="grid-column:1/-1"><label>Corps *</label><textarea id="ann-body" rows="5" required style="resize:vertical;"></textarea></div>
+          <div class="input-group"><label>Auteur</label><input type="text" id="ann-author" placeholder="Administration"></div>
+          <div class="input-group"><label>Priorité</label><select id="ann-priority"><option value="info">Info</option><option value="important">Important</option><option value="urgent">Urgent</option></select></div>
+          <div class="input-group"><label>Catégorie</label><select id="ann-category"><option value="administratif">Administratif</option><option value="pedagogique">Pédagogique</option><option value="evenement">Événement</option><option value="examens">Examens</option></select></div>
+          <div class="input-group"><label>Pièces jointes (noms séparés par virgule)</label><input type="text" id="ann-attachments" placeholder="ex: Guide.pdf, Horaires.docx"></div>
+        </div>
+        <div id="ann-error" class="login-error" style="display:none;"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-ghost" onclick="closeModal('ann-modal')">Annuler</button><button type="submit" class="btn btn-primary" id="ann-submit"><span class="btn-text">Enregistrer</span><span class="btn-loader" style="display:none;"></span></button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════ DOCUMENT MODAL ══════════════════ -->
+  <div class="modal-overlay" id="doc-modal" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header"><h3 id="doc-modal-title">Ajouter un document</h3><button class="modal-close" onclick="closeModal('doc-modal')">&times;</button></div>
+      <form id="doc-form" autocomplete="off" enctype="multipart/form-data">
+        <input type="hidden" id="doc-id">
+        <div class="form-grid">
+          <div class="input-group" style="grid-column:1/-1"><label>Titre *</label><input type="text" id="doc-title" required></div>
+          <div class="input-group"><label>Matière</label><input type="text" id="doc-subject" placeholder="ex: Développement Mobile"></div>
+          <div class="input-group"><label>Catégorie</label><select id="doc-category"><option value="cours">Cours</option><option value="td">TD</option><option value="tp">TP</option><option value="examens">Examens</option><option value="administratif">Administratif</option></select></div>
+          <div class="input-group" id="doc-file-group" style="grid-column:1/-1"><label>Fichier * <small>(PDF, DOCX, PPTX, XLSX — max 50 MB)</small></label><input type="file" id="doc-file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx"></div>
+        </div>
+        <div id="doc-error" class="login-error" style="display:none;"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-ghost" onclick="closeModal('doc-modal')">Annuler</button><button type="submit" class="btn btn-primary" id="doc-submit"><span class="btn-text">Téléverser</span><span class="btn-loader" style="display:none;"></span></button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════ JOB MODAL ══════════════════ -->
+  <div class="modal-overlay" id="job-modal" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header"><h3 id="job-modal-title">Nouvelle offre</h3><button class="modal-close" onclick="closeModal('job-modal')">&times;</button></div>
+      <form id="job-form" autocomplete="off">
+        <input type="hidden" id="job-id">
+        <div class="form-grid">
+          <div class="input-group" style="grid-column:1/-1"><label>Titre du poste *</label><input type="text" id="job-title" required></div>
+          <div class="input-group"><label>Entreprise *</label><input type="text" id="job-company" required></div>
+          <div class="input-group"><label>Lieu</label><input type="text" id="job-location" placeholder="ex: Tunis, Tunisie"></div>
+          <div class="input-group"><label>Type</label><select id="job-type"><option value="stage">Stage</option><option value="emploi">Emploi</option></select></div>
+          <div class="input-group"><label>Durée</label><input type="text" id="job-duration" placeholder="ex: 3 mois / CDI"></div>
+          <div class="input-group"><label>Salaire / Gratification</label><input type="text" id="job-salary" placeholder="ex: 400 TND/mois"></div>
+          <div class="input-group" style="grid-column:1/-1"><label>Compétences (séparées par virgule)</label><input type="text" id="job-skills" placeholder="ex: Flutter, Dart, Firebase"></div>
+          <div class="input-group" style="grid-column:1/-1"><label>Description</label><textarea id="job-description" rows="4" style="resize:vertical;"></textarea></div>
+        </div>
+        <div id="job-error" class="login-error" style="display:none;"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-ghost" onclick="closeModal('job-modal')">Annuler</button><button type="submit" class="btn btn-primary" id="job-submit"><span class="btn-text">Enregistrer</span><span class="btn-loader" style="display:none;"></span></button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════ EXAM MODAL ══════════════════ -->
+  <div class="modal-overlay" id="exam-modal" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header"><h3 id="exam-modal-title">Ajouter un examen</h3><button class="modal-close" onclick="closeModal('exam-modal')">&times;</button></div>
+      <form id="exam-form" autocomplete="off">
+        <input type="hidden" id="exam-id">
+        <div class="form-grid">
+          <div class="input-group" style="grid-column:1/-1"><label>Matière *</label><input type="text" id="exam-subject" required></div>
+          <div class="input-group"><label>Code</label><input type="text" id="exam-code" placeholder="ex: INF201"></div>
+          <div class="input-group"><label>Date *</label><input type="date" id="exam-date" required></div>
+          <div class="input-group"><label>Heure *</label><input type="time" id="exam-time" required></div>
+          <div class="input-group"><label>Salle</label><input type="text" id="exam-room" placeholder="ex: Amphithéâtre"></div>
+          <div class="input-group"><label>Durée</label><input type="text" id="exam-duration" placeholder="ex: 2h" value="2h"></div>
+          <div class="input-group"><label>Statut</label><select id="exam-status"><option value="scheduled">Planifié</option><option value="today">Aujourd'hui</option><option value="passed">Passé</option><option value="cancelled">Annulé</option></select></div>
+          <div class="input-group"><label>Responsable</label><input type="text" id="exam-responsible" placeholder="ex: Dr. Ben Ali"></div>
+        </div>
+        <div id="exam-error" class="login-error" style="display:none;"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-ghost" onclick="closeModal('exam-modal')">Annuler</button><button type="submit" class="btn btn-primary" id="exam-submit"><span class="btn-text">Enregistrer</span><span class="btn-loader" style="display:none;"></span></button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════ DELIBERATION MODAL ══════════════════ -->
+  <div class="modal-overlay" id="delib-modal" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header"><h3 id="delib-modal-title">Ajouter un résultat</h3><button class="modal-close" onclick="closeModal('delib-modal')">&times;</button></div>
+      <form id="delib-form" autocomplete="off">
+        <input type="hidden" id="delib-id">
+        <div class="form-grid">
+          <div class="input-group" style="grid-column:1/-1"><label>Étudiant *</label><select id="delib-student" required><option value="">-- Sélectionner un étudiant --</option></select></div>
+          <div class="input-group" style="grid-column:1/-1"><label>Matière *</label><input type="text" id="delib-subject" required placeholder="ex: Programmation Orientée Objet"></div>
+          <div class="input-group"><label>Code matière</label><input type="text" id="delib-code" placeholder="ex: INF201"></div>
+          <div class="input-group"><label>Semestre *</label><select id="delib-semester" required><option>S1</option><option>S2</option></select></div>
+          <div class="input-group"><label>Note CC / 20</label><input type="number" id="delib-cc" min="0" max="20" step="0.25" value="0"></div>
+          <div class="input-group"><label>Note TP / 20</label><input type="number" id="delib-tp" min="0" max="20" step="0.25" value="0"></div>
+          <div class="input-group"><label>Note Examen / 20</label><input type="number" id="delib-exam" min="0" max="20" step="0.25" value="0"></div>
+          <div class="input-group"><label>Coefficient</label><input type="number" id="delib-coeff" min="1" max="10" step="0.5" value="2"></div>
+        </div>
+        <div id="delib-error" class="login-error" style="display:none;"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-ghost" onclick="closeModal('delib-modal')">Annuler</button><button type="submit" class="btn btn-primary" id="delib-submit"><span class="btn-text">Enregistrer</span><span class="btn-loader" style="display:none;"></span></button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════ GENERIC DELETE CONFIRM ══════════════════ -->
+  <div class="modal-overlay" id="delete-modal" style="display:none;">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header"><h3>Confirmer la suppression</h3><button class="modal-close" id="delete-modal-close">&times;</button></div>
+      <p class="delete-msg">Êtes-vous sûr de vouloir supprimer <strong id="delete-target-name"></strong> ? Cette action est irréversible.</p>
+      <div class="modal-footer"><button type="button" class="btn btn-ghost" id="delete-cancel">Annuler</button><button type="button" class="btn btn-danger" id="delete-confirm">Supprimer</button></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
